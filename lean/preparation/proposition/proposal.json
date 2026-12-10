@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The series has zero constant term, $A(0)=0$, and satisfies the displayed formal power series identity over $\\mathbb{Z}$. Its coefficients are $a(n)=[x^n]A(x)$.",
+      "id": "integer-series-and-normalization",
+      "lean_fragment": "  ∀ A : PowerSeries ℤ, PowerSeries.constantCoeff A = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $A^{\\circ k}$ is the $k$-fold compositional iterate of $A$, with $A^{\\circ 0}(x)=x$. The two iterates on the right are multiplied as formal power series.",
+      "id": "compositional-iterate",
+      "lean_fragment": "noncomputable def a396807Iterate (A : PowerSeries ℤ) : ℕ → PowerSeries ℤ\n  | 0 => PowerSeries.X\n  | k + 1 => (a396807Iterate A k).subst A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A(x)=x+A^{\\circ 5}(x)\\,A^{\\circ 6}(x).$$",
+      "id": "defining-equation",
+      "lean_fragment": "    A = PowerSeries.X + a396807Iterate A 5 * a396807Iterate A 6 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The series has zero constant term, $A(0)=0$, and satisfies the displayed formal power series identity over $\\mathbb{Z}$. Its coefficients are $a(n)=[x^n]A(x)$.",
+      "id": "coefficient-identification",
+      "lean_fragment": "    ∀ n : ℕ, 1 ≤ n → PowerSeries.coeff n A % 10 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $a(n)\\equiv 1\\pmod{10}$ for every integer $n\\ge 1$.",
+      "id": "positive-index-congruence",
+      "lean_fragment": "    ∀ n : ℕ, 1 ≤ n → PowerSeries.coeff n A % 10 = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-286a041c31cfe94410fc6cb6cf0f845f5207ac0d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target states the implication for every integer formal power series satisfying the two defining conditions, with an unbounded positive index. The fixed TrureTuring existence and uniqueness theorems identify the series used by its congruence theorem.",
+      "credit": "Paul D. Hanna posed the conjecture in OEIS A396807. TrureTuring supplied a formal proof at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The first conjecture asks whether every positive-index coefficient of the integer generating series is one modulo 10. Together with the zero constant term, this specifies its entire coefficientwise reduction modulo 10.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in\\mathbb{Z}[[x]]$ be the ordinary generating series of OEIS A396807, specified by\n$$A(x)=x+A^{\\circ 5}(x)\\,A^{\\circ 6}(x).$$\nHere $A^{\\circ k}$ is the $k$-fold compositional iterate of $A$, with $A^{\\circ 0}(x)=x$. The two iterates on the right are multiplied as formal power series.\n\nProve that $a(n)\\equiv 1\\pmod{10}$ for every integer $n\\ge 1$.",
+      "title": "Hanna’s modulo 10 coefficient conjecture for OEIS A396807"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题量化所有满足两项定义条件的整数形式幂级数和所有正整数指标。上游存在性及唯一性声明将该级数与系数同余定理所用级数对应起来。",
+      "credit": "Paul D. Hanna 在 OEIS A396807 提出猜想。TrureTuring 在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 提供形式化证明。",
+      "motivation": "第一条猜想询问整数生成级数的每个正次系数是否都模 10 同余于 1。结合常数项为零，这将确定整个级数逐系数模 10 的结果。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in\\mathbb{Z}[[x]]$ 为 OEIS A396807 数列的普通生成函数，由下式确定\n$$A(x)=x+A^{\\circ 5}(x)\\,A^{\\circ 6}(x).$$\n这里 $A^{\\circ k}$ 表示 $A$ 的第 $k$ 次复合迭代，$A^{\\circ 0}(x)=x$。等式右边的两个迭代结果按形式幂级数相乘。\n\n证明对每个整数 $n\\ge 1$，都有 $a(n)\\equiv 1\\pmod{10}$。",
+      "title": "Hanna 的 OEIS A396807 系数模 10 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121604-FB86-HannaA396807CoefficientsModTen",
+  "review_scope": {
+    "boundary_cases": "The zero-degree coefficient is fixed to zero and excluded from the congruence. Degree one is included. Count zero denotes the identity series X.",
+    "correspondence": {
+      "conclusion": "For each natural index n with 1 ≤ n, PowerSeries.coeff n A has integer remainder 1 modulo 10. This is the affirmative form of the first conjecture.",
+      "correspondence": "The expansion starts at x to the first power, and the frozen target expresses this by a zero constant coefficient. The stated fixed point corresponds to the two hypotheses. The fixed upstream generating_equation and fixed_unique identify the solution with the named generating series.",
+      "definitions": "A is an integer formal power series, a(n) is its degree-n coefficient, and the nonnegative compositional iterates start at the identity X and recur by substituting A.",
+      "hypotheses": "A has zero constant coefficient and satisfies the identity with X plus the formal power series product of its fifth and sixth compositional iterates.",
+      "reviewer": "site-review-2Mc72_IL4lq44CiqYobEVHwHj5v7V1dNYUtNXxdMxhM",
+      "scope": "COMMENTS first conjecture only. The second conjecture asks about all integer iterate counts, including inverse iterates. The frozen result covers its k = 1 instance.",
+      "source_statement": "OEIS A396807, COMMENTS first conjecture, asks for a(n) congruent to one modulo 10 for all n at least one. FORMULA opening and (1.a) give the defining ordinary generating series and iterate equation."
+    },
+    "dependencies": "The frozen target imports Mathlib.RingTheory.PowerSeries.Substitution. The cited proof bridge uses TrureTuring iterate, step, generating_equation, fixed_unique and coefficient_congruence at the recorded commit.",
+    "domains": "A ranges over PowerSeries ℤ. Indices are natural numbers restricted by 1 ≤ n. The recursive iterate count is natural and the defining equation uses the counts 5 and 6.",
+    "nonvacuity": "The pinned generating_equation gives an integer series satisfying both hypotheses and fixed_unique identifies every candidate with it. The admissible index set contains one and has no upper bound.",
+    "preparer": "site-publication-286a041c31cfe94410fc6cb6cf0f845f5207ac0d",
+    "reviewer": "site-review-2Mc72_IL4lq44CiqYobEVHwHj5v7V1dNYUtNXxdMxhM",
+    "source_sha256": "00a4f68dea159f28d1ebff7890a1b10f9ba2490f49ac4ad1f44765101fec733b",
+    "target_digest": "22566fae215d72a63682a2e47f9f395bb03c9426eaaf5c6e089c091b68e6a563"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "COMMENTS, first conjecture, “Conjecture: a(n) = 1 (mod 10) for n >= 1.” FORMULA, opening line and (1.a), defines the series.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the positive-index coefficient conjecture. The fixed TrureTuring Lean module proves the congruence for its integer generating series and shows that this series is the unique zero-constant-term solution of the defining equation.",
+    "revision": "286a041c31cfe94410fc6cb6cf0f845f5207ac0d",
+    "sha256": "00a4f68dea159f28d1ebff7890a1b10f9ba2490f49ac4ad1f44765101fec733b"
+  },
+  "source_digest": "00a4f68dea159f28d1ebff7890a1b10f9ba2490f49ac4ad1f44765101fec733b",
+  "sources": {
+    "README.md": {
+      "sha256": "00a4f68dea159f28d1ebff7890a1b10f9ba2490f49ac4ad1f44765101fec733b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Substitution\n\nnoncomputable def a396807Iterate (A : PowerSeries ℤ) : ℕ → PowerSeries ℤ\n  | 0 => PowerSeries.X\n  | k + 1 => (a396807Iterate A k).subst A\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ, PowerSeries.constantCoeff A = 0 →\n    A = PowerSeries.X + a396807Iterate A 5 * a396807Iterate A 6 →\n    ∀ n : ℕ, 1 ≤ n → PowerSeries.coeff n A % 10 = 1\n",
+    "state": "preparing",
+    "target_digest": "22566fae215d72a63682a2e47f9f395bb03c9426eaaf5c6e089c091b68e6a563"
+  },
+  "target_id": "proposition"
+}

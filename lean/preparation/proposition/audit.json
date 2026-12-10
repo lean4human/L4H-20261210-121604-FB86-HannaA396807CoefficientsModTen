@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A(0) = 0 governs degree zero. The first source conjecture starts its congruence at degree one.",
+      "clause": "integer-series-and-normalization",
+      "conclusion": "The later congruence ranges over the positive-degree coefficients of this same normalized series.",
+      "definitions": "PowerSeries ℤ represents integer formal power series, and constantCoeff extracts degree zero.",
+      "dependencies": "The constantCoeff notation belongs to Mathlib and the pinned generating_equation supplies the normalized witness.",
+      "hypotheses": "The source expansion starts at degree one, so its zero constant term is an explicit Lean hypothesis.",
+      "nonvacuity": "The fixed generating_equation theorem supplies an integer series with zero constant coefficient.",
+      "quantifiers": "Lean binds every A of type PowerSeries ℤ before either of the two hypotheses.",
+      "scope_and_credit": "The normalized ordinary generating series comes from Hanna’s FORMULA opening. The fixed witness is from TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The count-zero value is X, the compositional identity. Only nonnegative counts are used here.",
+      "clause": "compositional-iterate",
+      "conclusion": "The recursive terms at counts five and six denote the two factors of the formal series product.",
+      "definitions": "The recursion starts with X and substitutes A into the previous series, giving the successive compositions with A.",
+      "dependencies": "Mathlib supplies PowerSeries.X and subst. The pinned upstream iterate has the same base and successor clauses.",
+      "hypotheses": "The same zero-constant-term series A is the inner series at each substitution in the target.",
+      "nonvacuity": "The normalized series supplied by generating_equation is an instance for both required iterate terms.",
+      "quantifiers": "The auxiliary definition takes a series A and a natural count k. The equation uses the counts five and six.",
+      "scope_and_credit": "The composition interpretation is stated in Hanna’s FORMULA opening and the Lean recursion presents it for natural counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equation uses the fifth and sixth iterates in that order and the zero-constant normalization specifies the class.",
+      "clause": "defining-equation",
+      "conclusion": "The equality selects the series whose coefficients are to satisfy the final congruence.",
+      "definitions": "PowerSeries.X is x, and the two recursive iterate terms are multiplied in the ring of formal series.",
+      "dependencies": "The right side agrees definitionally with the pinned step, by the matching recursive definitions and power series operations.",
+      "hypotheses": "Lean assumes the defining equality A = X + iterate₅(A) · iterate₆(A) alongside the zero constant term.",
+      "nonvacuity": "The pinned generating_equation supplies a series satisfying the equality, and fixed_unique proves uniqueness in the normalized class.",
+      "quantifiers": "The equation applies to the same universally bound integer series A that has zero constant coefficient.",
+      "scope_and_credit": "The equation is Hanna’s FORMULA (1.a). The existence and uniqueness used in the proof bridge are TrureTuring declarations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient map is defined at degree zero as well, while the claimed remainder only concerns degrees one and greater.",
+      "clause": "coefficient-identification",
+      "conclusion": "The integer remainder in the target is computed from the source coefficient a(n).",
+      "definitions": "PowerSeries.coeff n A extracts the integer multiplying x to the n-th power, which the manuscript calls a(n).",
+      "dependencies": "Mathlib supplies PowerSeries.coeff and coeff_mk. The latter identifies the pinned generatingSeries coefficient with upstream a n.",
+      "hypotheses": "This coefficient is taken from the same A that satisfies both defining hypotheses.",
+      "nonvacuity": "The coefficient map applies at every natural degree to the formal power series supplied by generating_equation.",
+      "quantifiers": "The index n of PowerSeries.coeff n A is the same arbitrary natural index restricted to n at least one in the conclusion.",
+      "scope_and_credit": "Hanna’s generating series uses a(n) as its coefficient, and the pinned coefficient theorem uses the matching constructed sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index n = 1 is included. The zero coefficient at n = 0 is outside the assertion.",
+      "clause": "positive-index-congruence",
+      "conclusion": "The Lean equality PowerSeries.coeff n A % 10 = 1 states the positive direction of the first OEIS conjecture.",
+      "definitions": "For an integer coefficient and positive modulus 10, remainder 1 is equivalent to congruence to 1 modulo 10.",
+      "dependencies": "The bridge uses fixed_unique to rewrite A to generatingSeries, then coeff_mk and coefficient_congruence at the arbitrary index.",
+      "hypotheses": "Both series hypotheses stay in force at every positive index and there is no upper cutoff on n.",
+      "nonvacuity": "The pinned generating_equation supplies a normalized fixed point and every positive integer index is in the assertion’s domain.",
+      "quantifiers": "The target requires the congruence for every natural n with 1 ≤ n, the full set of positive integer indices.",
+      "scope_and_credit": "Hanna proposed the positive-index congruence and TrureTuring supplied the fixed proof. This covers k = 1 of the separate iterate conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "85df4387a496dce4a1547bc22582b313d60580ad550c63e8571ed33057a8a263",
+  "repository": "lean4human/L4H-20261210-121604-FB86-HannaA396807CoefficientsModTen",
+  "reviewer_operation": "site-review-2Mc72_IL4lq44CiqYobEVHwHj5v7V1dNYUtNXxdMxhM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript includes the ordinary integer generating series starting at degree one, the fifth and sixth composition iterates and their product, the zero constant term, and the identification of a(n) with the degree-n coefficient. These clauses cover the affirmative congruence for every n at least one from the first OEIS conjecture. The pinned existence and uniqueness declarations justify expressing the named series as any integer series satisfying the two conditions. The separate second conjecture in COMMENTS concerns every integer iterate count and falls outside this target.",
+  "source_digest": "00a4f68dea159f28d1ebff7890a1b10f9ba2490f49ac4ad1f44765101fec733b",
+  "target_id": "proposition"
+}
