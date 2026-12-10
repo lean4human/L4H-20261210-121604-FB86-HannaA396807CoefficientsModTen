@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-121604-FB86-HannaA396807CoefficientsModTen",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in\\mathbb{Z}[[x]]$ be the ordinary generating series of OEIS A396807, specified by\n$$A(x)=x+A^{\\circ 5}(x)\\,A^{\\circ 6}(x).$$\nHere $A^{\\circ k}$ is the $k$-fold compositional iterate of $A$, with $A^{\\circ 0}(x)=x$. The two iterates on the right are multiplied as formal power series.\n\nProve that $a(n)\\equiv 1\\pmod{10}$ for every integer $n\\ge 1$.",
+          "title": "Hanna’s modulo 10 coefficient conjecture for OEIS A396807",
+          "value": "The conjecture determines the reduction of the entire ordinary generating series modulo $10$. It would be the geometric series $x/(1-x)$ over $\\mathbb{Z}/10\\mathbb{Z}$."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in\\mathbb{Z}[[x]]$ 为 OEIS A396807 数列的普通生成函数，由下式确定\n$$A(x)=x+A^{\\circ 5}(x)\\,A^{\\circ 6}(x).$$\n这里 $A^{\\circ k}$ 表示 $A$ 的第 $k$ 次复合迭代，$A^{\\circ 0}(x)=x$。等式右边的两个迭代结果按形式幂级数相乘。\n\n证明对每个整数 $n\\ge 1$，都有 $a(n)\\equiv 1\\pmod{10}$。",
+          "title": "Hanna 的 OEIS A396807 系数模 10 猜想",
+          "value": "该猜想给出了整个普通生成函数模 $10$ 的结果，即 $\\mathbb{Z}/10\\mathbb{Z}$ 上的几何级数 $x/(1-x)$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "COMMENTS, first conjecture, “Conjecture: a(n) = 1 (mod 10) for n >= 1.” FORMULA, opening line and (1.a), defines the series.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the positive-index coefficient conjecture. The fixed TrureTuring Lean module proves the congruence for its integer generating series and shows that this series is the unique zero-constant-term solution of the defining equation.",
+        "revision": "286a041c31cfe94410fc6cb6cf0f845f5207ac0d",
+        "sha256": "00a4f68dea159f28d1ebff7890a1b10f9ba2490f49ac4ad1f44765101fec733b"
+      },
+      "state": "preparing",
+      "target_digest": "22566fae215d72a63682a2e47f9f395bb03c9426eaaf5c6e089c091b68e6a563"
+    }
+  }
 }
