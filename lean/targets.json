@@ -24,6 +24,30 @@
           "value": "该猜想给出了整个普通生成函数模 $10$ 的结果，即 $\\mathbb{Z}/10\\mathbb{Z}$ 上的几何级数 $x/(1-x)$。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero-degree coefficient is fixed to zero and excluded from the congruence. Degree one is included. Count zero denotes the identity series X.",
+        "correspondence": {
+          "conclusion": "For each natural index n with 1 ≤ n, PowerSeries.coeff n A has integer remainder 1 modulo 10. This is the affirmative form of the first conjecture.",
+          "correspondence": "The expansion starts at x to the first power, and the frozen target expresses this by a zero constant coefficient. The stated fixed point corresponds to the two hypotheses. The fixed upstream generating_equation and fixed_unique identify the solution with the named generating series.",
+          "definitions": "A is an integer formal power series, a(n) is its degree-n coefficient, and the nonnegative compositional iterates start at the identity X and recur by substituting A.",
+          "hypotheses": "A has zero constant coefficient and satisfies the identity with X plus the formal power series product of its fifth and sixth compositional iterates.",
+          "reviewer": "site-review-2Mc72_IL4lq44CiqYobEVHwHj5v7V1dNYUtNXxdMxhM",
+          "scope": "COMMENTS first conjecture only. The second conjecture asks about all integer iterate counts, including inverse iterates. The frozen result covers its k = 1 instance.",
+          "source_statement": "OEIS A396807, COMMENTS first conjecture, asks for a(n) congruent to one modulo 10 for all n at least one. FORMULA opening and (1.a) give the defining ordinary generating series and iterate equation."
+        },
+        "dependencies": "The frozen target imports Mathlib.RingTheory.PowerSeries.Substitution. The cited proof bridge uses TrureTuring iterate, step, generating_equation, fixed_unique and coefficient_congruence at the recorded commit.",
+        "domains": "A ranges over PowerSeries ℤ. Indices are natural numbers restricted by 1 ≤ n. The recursive iterate count is natural and the defining equation uses the counts 5 and 6.",
+        "evidence": {
+          "audit_sha256": "ee559e0cadffc843af2b72d4463b325d5aa07995bce6214ad64823eb9f9bb718",
+          "owner_pull_request": 1,
+          "proposal_sha256": "85df4387a496dce4a1547bc22582b313d60580ad550c63e8571ed33057a8a263"
+        },
+        "nonvacuity": "The pinned generating_equation gives an integer series satisfying both hypotheses and fixed_unique identifies every candidate with it. The admissible index set contains one and has no upper bound.",
+        "preparer": "site-publication-286a041c31cfe94410fc6cb6cf0f845f5207ac0d",
+        "reviewer": "site-review-2Mc72_IL4lq44CiqYobEVHwHj5v7V1dNYUtNXxdMxhM",
+        "source_sha256": "00a4f68dea159f28d1ebff7890a1b10f9ba2490f49ac4ad1f44765101fec733b",
+        "target_digest": "22566fae215d72a63682a2e47f9f395bb03c9426eaaf5c6e089c091b68e6a563"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "286a041c31cfe94410fc6cb6cf0f845f5207ac0d",
         "sha256": "00a4f68dea159f28d1ebff7890a1b10f9ba2490f49ac4ad1f44765101fec733b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "22566fae215d72a63682a2e47f9f395bb03c9426eaaf5c6e089c091b68e6a563"
     }
   }
